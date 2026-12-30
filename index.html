@@ -3,51 +3,105 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f7fbfb" media="(prefers-color-scheme: light)">
+    <meta name="color-scheme" content="dark light">
     <link rel="icon" type="image/jpg" href="/pfp.jpg">
+    <link
+      rel="preload"
+      href="/fonts/FiraSans-Regular-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="/fonts/FiraSans-Medium-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link rel="preload" href="/fonts/FiraCode-Latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/assets/app.css">
     <title>✰λster✰</title>
+    <script>
+    ;(() => {
+      try {
+        const stored = localStorage.getItem("theme")
+        if (stored === "teal_light" || stored === "teal_dark") {
+          document.documentElement.setAttribute("data-theme", stored)
+          const meta = document.querySelector('meta[name="color-scheme"]')
+          if (meta) meta.content = stored === "teal_dark" ? "dark" : "light"
+        }
+      } catch (_error) {
+        // Private mode or blocked storage: rely on the media query default.
+      }
+    })()
+    </script>
   </head>
-  <body>
-    <div class="absolute top-6 right-6 z-50 md:fixed">
-      <label class="swap swap-rotate" for="theme-controller">
-        <input id="theme-controller" type="checkbox" class="theme-controller" value="teal_light">
-        <span class="sr-only">Toggle theme</span>
+  <body class="min-h-screen bg-base-100 text-base-content">
+    <div class="fixed top-4 right-4 z-50 sm:top-6 sm:right-6">
+      <button
+        type="button"
+        data-theme-toggle
+        class="inline-flex size-9 items-center justify-center rounded-none border border-base-300 bg-base-100/80 text-base-content/70 backdrop-blur transition-colors hover:border-primary/40 hover:bg-base-200 hover:text-base-content"
+        aria-label="Toggle color theme"
+      >
         <svg
-          class="swap-off h-10 w-10 fill-current"
-          xmlns="http://www.w3.org/2000/svg"
+          class="theme-icon-sun size-4.5"
           viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           aria-hidden="true"
         >
+          <circle cx="12" cy="12" r="4"></circle>
           <path
-            d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
-          />
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          ></path>
         </svg>
         <svg
-          class="swap-on h-10 w-10 fill-current"
-          xmlns="http://www.w3.org/2000/svg"
+          class="theme-icon-moon size-4.5"
           viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           aria-hidden="true"
         >
-          <path
-            d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"
-          />
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-      </label>
+        <span class="theme-icon-sun sr-only">Switch to light theme</span>
+        <span class="theme-icon-moon sr-only">Switch to dark theme</span>
+      </button>
     </div>
 
-    <main
-      class="min-h-screen flex items-center justify-center p-4 md:bg-linear-to-br from-primary/20 via-base-100 to-secondary/20"
-    >
-      <div class="w-full max-w-md space-y-6">
+    <main class="min-h-screen flex items-center justify-center px-4 py-12">
+      <div class="w-full max-w-md space-y-8">
         <!-- Profile Section -->
         <div class="text-center space-y-4">
-          <div class="avatar">
-            <div class="w-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-4">
-              <img src="/pfp.jpg" alt="Portrait of λster">
+          <div class="flex justify-center">
+            <div
+              class="size-28 overflow-hidden rounded-none ring-2 ring-primary/30 ring-offset-2 ring-offset-base-100"
+            >
+              <img
+                src="/pfp.jpg"
+                alt="Portrait of λster"
+                width="736"
+                height="736"
+                decoding="async"
+                fetchpriority="high"
+                class="h-full w-full object-cover"
+              >
             </div>
           </div>
 
           <div class="space-y-2">
-            <h1 class="text-2xl font-bold text-base-content">✰λster✰</h1>
+            <p class="eyebrow">Open source developer</p>
+            <h1 class="text-3xl font-medium tracking-tight text-base-content">✰λster✰</h1>
             <p class="text-base-content/70 text-sm">
               Computer engineering student and open source developer, I build things, take a look at
               my work!
@@ -55,75 +109,73 @@
           </div>
         </div>
 
-        <div class="flex justify-center pt-1">
-          <div
-            class="flex w-full max-w-xs items-center gap-3 rounded-2xl border border-primary/25 bg-primary/10 py-2 pr-2 pl-3 shadow-lg backdrop-blur-sm"
+        <div
+          class="flex w-full items-center gap-3 rounded-none border border-base-300 bg-base-200/40 px-3 py-2"
+        >
+          <span
+            class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-primary"
           >
-            <span class="flex items-center gap-1.5 text-sm font-semibold text-primary">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
-                <path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0" />
-                <path d="M13 11l1.5 6l1.5 -6" />
-              </svg>
-              CV
-            </span>
-            <div class="join ml-auto">
-              <a
-                href="/cv/David_Vivar_Bogonez_CV_EN.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open CV in English"
-                class="btn btn-primary btn-sm join-item"
-              >
-                English
-              </a>
-              <a
-                href="/cv/David_Vivar_Bogonez_CV_ES.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open CV in Spanish"
-                class="btn btn-primary btn-sm join-item"
-              >
-                Español
-              </a>
-            </div>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+              <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+              <path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0" />
+              <path d="M13 11l1.5 6l1.5 -6" />
+            </svg>
+            CV
+          </span>
+          <div class="ml-auto flex">
+            <a
+              href="/cv/David_Vivar_Bogonez_CV_EN.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open CV in English"
+              class="action-btn"
+            >
+              English
+            </a>
+            <a
+              href="/cv/David_Vivar_Bogonez_CV_ES.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open CV in Spanish"
+              class="action-btn -ml-px"
+            >
+              Español
+            </a>
           </div>
         </div>
 
         <!-- Links Sections -->
-        <div class="space-y-6">
+        <div class="space-y-7">
           <section class="space-y-3">
-            <div class="flex items-center gap-4 px-1">
-              <div class="h-px flex-1 bg-base-content/20"></div>
-              <h2 class="text-xs font-semibold tracking-wider text-base-content/60 uppercase">
-                Content
-              </h2>
-              <div class="h-px flex-1 bg-base-content/20"></div>
+            <div class="flex items-center gap-4">
+              <div class="h-px flex-1 bg-base-300"></div>
+              <h2 class="eyebrow">Content</h2>
+              <div class="h-px flex-1 bg-base-300"></div>
             </div>
 
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <div class="flex gap-2">
                 <a
                   href="https://github.com/4ster-light"
                   data-tip="github.com/4ster-light"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -141,43 +193,41 @@
                 <button
                   type="button"
                   data-qr-url="https://github.com/4ster-light"
-                  data-qr-title="View my GitHub"
+                  data-qr-data-tip="View my GitHub"
                   data-tip="Show QR code"
                   aria-label="Show QR code for View my GitHub"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
 
@@ -187,11 +237,11 @@
                   data-tip="4ster.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -208,43 +258,41 @@
                 <button
                   type="button"
                   data-qr-url="https://4ster.dev"
-                  data-qr-title="Visit my website"
+                  data-qr-data-tip="Visit my website"
                   data-tip="Show QR code"
                   aria-label="Show QR code for Visit my website"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
 
@@ -254,11 +302,11 @@
                   data-tip="4sterlight.substack.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -276,69 +324,65 @@
                 <button
                   type="button"
                   data-qr-url="https://4sterlight.substack.com"
-                  data-qr-title="Subscribe on Substack"
+                  data-qr-data-tip="Subscribe on Substack"
                   data-tip="Show QR code"
                   aria-label="Show QR code for Subscribe on Substack"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
             </div>
           </section>
 
           <section class="space-y-3">
-            <div class="flex items-center gap-4 px-1">
-              <div class="h-px flex-1 bg-base-content/20"></div>
-              <h2 class="text-xs font-semibold tracking-wider text-base-content/60 uppercase">
-                Socials
-              </h2>
-              <div class="h-px flex-1 bg-base-content/20"></div>
+            <div class="flex items-center gap-4">
+              <div class="h-px flex-1 bg-base-300"></div>
+              <h2 class="eyebrow">Socials</h2>
+              <div class="h-px flex-1 bg-base-300"></div>
             </div>
 
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <div class="flex gap-2">
                 <a
                   href="https://linkedin.com/in/4ster"
                   data-tip="linkedin.com/in/4ster"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -360,43 +404,41 @@
                 <button
                   type="button"
                   data-qr-url="https://linkedin.com/in/4ster"
-                  data-qr-title="Connect on LinkedIn"
+                  data-qr-data-tip="Connect on LinkedIn"
                   data-tip="Show QR code"
                   aria-label="Show QR code for Connect on LinkedIn"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
 
@@ -406,11 +448,11 @@
                   data-tip="x.com/4ster_light"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -428,43 +470,41 @@
                 <button
                   type="button"
                   data-qr-url="https://x.com/4ster_light"
-                  data-qr-title="Follow on Twitter"
+                  data-qr-data-tip="Follow on Twitter"
                   data-tip="Show QR code"
                   aria-label="Show QR code for Follow on Twitter"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
 
@@ -474,11 +514,11 @@
                   data-tip="bsky.app/profile/4ster.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -496,69 +536,65 @@
                 <button
                   type="button"
                   data-qr-url="https://bsky.app/profile/4ster.dev"
-                  data-qr-title="Follow on BlueSky"
+                  data-qr-data-tip="Follow on BlueSky"
                   data-tip="Show QR code"
                   aria-label="Show QR code for Follow on BlueSky"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
             </div>
           </section>
 
           <section class="space-y-3">
-            <div class="flex items-center gap-4 px-1">
-              <div class="h-px flex-1 bg-base-content/20"></div>
-              <h2 class="text-xs font-semibold tracking-wider text-base-content/60 uppercase">
-                Contact
-              </h2>
-              <div class="h-px flex-1 bg-base-content/20"></div>
+            <div class="flex items-center gap-4">
+              <div class="h-px flex-1 bg-base-300"></div>
+              <h2 class="eyebrow">Contact</h2>
+              <div class="h-px flex-1 bg-base-300"></div>
             </div>
 
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <div class="flex gap-2">
                 <a
                   href="https://t.me/asterdev"
                   data-tip="t.me/asterdev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -574,43 +610,41 @@
                 <button
                   type="button"
                   data-qr-url="https://t.me/asterdev"
-                  data-qr-title="Message me on Telegram"
+                  data-qr-data-tip="Message me on Telegram"
                   data-tip="Show QR code"
                   aria-label="Show QR code for Message me on Telegram"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
 
@@ -620,11 +654,11 @@
                   data-tip="me@4ster.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary sm:tooltip sm:tooltip-left flex-1 h-13 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
+                  class="link-surface tip-left flex flex-1 h-13 items-center justify-center gap-2.5 px-4 text-sm sm:text-base"
                 >
                   <svg
-                    width="25"
-                    height="25"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -643,43 +677,41 @@
                 <button
                   type="button"
                   data-qr-url="mailto:me@4ster.dev"
-                  data-qr-title="Send me an email"
+                  data-qr-data-tip="Send me an email"
                   data-tip="Show QR code"
                   aria-label="Show QR code for Send me an email"
-                  class="btn btn-primary btn-lg sm:tooltip sm:tooltip-right h-13 w-16 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center"
+                  class="link-surface tip-right flex h-13 w-13 shrink-0 items-center justify-center"
                 >
-                  <span style="transform: scale(1.1)">
-                    <svg
-                      width="25"
-                      height="25"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 17l0 .01" />
-                      <path
-                        d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M7 7l0 .01" />
-                      <path
-                        d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
-                      />
-                      <path d="M17 7l0 .01" />
-                      <path d="M14 14l3 0" />
-                      <path d="M20 14l0 .01" />
-                      <path d="M14 14l0 3" />
-                      <path d="M14 20l3 0" />
-                      <path d="M17 17l3 0" />
-                      <path d="M20 17l0 3" />
-                    </svg>
-                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 17l0 .01" />
+                    <path
+                      d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M7 7l0 .01" />
+                    <path
+                      d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                    />
+                    <path d="M17 7l0 .01" />
+                    <path d="M14 14l3 0" />
+                    <path d="M20 14l0 .01" />
+                    <path d="M14 14l0 3" />
+                    <path d="M14 20l3 0" />
+                    <path d="M17 17l3 0" />
+                    <path d="M20 17l0 3" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -688,21 +720,30 @@
       </div>
     </main>
 
-    <dialog id="qr-dialog" class="modal modal-bottom sm:modal-middle" aria-labelledby="qr-title">
-      <div class="modal-box w-full max-w-sm mx-auto">
-        <h3 id="qr-title" class="font-bold text-2xl text-center">QR code</h3>
+    <dialog
+      id="qr-dialog"
+      closedby="any"
+      class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-none border border-base-300 bg-base-100 p-6 text-base-content shadow-xl"
+      aria-labelledby="qr-title"
+    >
+      <h3
+        id="qr-title"
+        class="font-mono text-base font-medium tracking-tight text-center text-primary"
+      >
+        QR code
+      </h3>
 
-        <div class="flex justify-center items-center my-8">
-          <img id="qr-image" class="w-64 h-64" alt="" hidden>
-          <p id="qr-status" class="text-base-content/50">Generating QR code...</p>
-        </div>
-
-        <button type="button" id="qr-close" class="btn w-full">Close</button>
+      <div class="flex justify-center items-center my-8">
+        <img
+          id="qr-image"
+          class="w-64 h-64 rounded-none border border-base-300 bg-white p-2"
+          alt=""
+          hidden
+        >
+        <p id="qr-status" class="font-mono text-xs text-base-content/50">Generating QR code...</p>
       </div>
 
-      <form method="dialog" class="modal-backdrop">
-        <button type="button" id="qr-backdrop-close">close</button>
-      </form>
+      <button type="button" id="qr-close" class="action-btn w-full py-2.5">Close</button>
     </dialog>
 
     <script type="module" src="/src/main.js"></script>

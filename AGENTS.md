@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A personal bio/links page built with plain HTML, vanilla JavaScript, Tailwind CSS and DaisyUI.
+A personal bio/links page built with plain HTML, vanilla JavaScript, and Tailwind CSS.
 Deployed as a static site on Cloudflare Pages.
 
 ## Development Commands
@@ -12,6 +12,7 @@ Deployed as a static site on Cloudflare Pages.
 | `pnpm run dev`       | Start the development server            |
 | `pnpm run build`     | Build the project for production        |
 | `pnpm run preview`   | Preview the production build locally    |
+| `pnpm run deploy`    | Deploy to Cloudflare Workers (`cf`)     |
 | `pnpm run check`     | Format, lint and check imports (Biome)  |
 | `pnpm run check:fix` | Apply formatting and lint fixes (Biome) |
 
@@ -20,8 +21,8 @@ Deployed as a static site on Cloudflare Pages.
 
 ## Deployment
 
-- **Platform**: Cloudflare Pages
-- **Tool**: wrangler (dev dependency)
+- **Platform**: Cloudflare Workers (static assets)
+- **Tool**: `cf` CLI (dev dependency, configured via `cloudflare.config.ts`)
 
 ### Deployment Workflow
 
@@ -50,7 +51,6 @@ For manual deployments:
 
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS v4
-- **UI Library**: DaisyUI v5
 - **Language**: HTML, CSS, vanilla JavaScript
 - **Tooling**: Biome
 - **Package Manager**: pnpm

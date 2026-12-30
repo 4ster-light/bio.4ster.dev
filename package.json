@@ -10,17 +10,19 @@
     "preview": "vite build && vite preview",
     "check": "biome check",
     "check:fix": "biome check --write",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.6",
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@tailwindcss/vite": "^4.3.5",
-    "daisyui": "^5.7.50",
+    "cf": "^1.4.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.7",
-    "wrangler": "^4.159.0"
+    "typescript": "^7.1.2",
+    "vite": "^8.3.7"
   }
 }
